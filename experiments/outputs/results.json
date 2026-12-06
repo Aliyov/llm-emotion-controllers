@@ -1,0 +1,116 @@
+{
+  "timeline": {
+    "seed": 0,
+    "love_at_end_of_contact": {
+      "liked": 0.752,
+      "neutral": 0.086,
+      "opposite": -0.744
+    },
+    "peak_missing_liked": 0.611,
+    "peak_missing_step": 762,
+    "anger_before_absence": 0.144,
+    "peak_anger_during_absence": 0.561,
+    "missing_at_return": 0.34,
+    "reunions": [
+      [
+        1001,
+        "liked",
+        "joy-first",
+        1.139
+      ]
+    ],
+    "spectral_radius": 0.99756
+  },
+  "reunion": {
+    "draws": 40,
+    "joy_first": 22,
+    "anger_first": 18
+  },
+  "stability": {
+    "temperaments": 500,
+    "G_lt_1_cases": 5000,
+    "G_lt_1_stable": 5000,
+    "G_ge_1.2_cases": 4500,
+    "G_ge_1.2_unstable": 4485
+  },
+  "taste": {
+    "love_matrix": [
+      [
+        0.603,
+        0.107,
+        -0.069,
+        -0.465
+      ],
+      [
+        0.335,
+        0.308,
+        -0.432,
+        -0.452
+      ],
+      [
+        -0.296,
+        0.387,
+        -0.618,
+        0.092
+      ],
+      [
+        -0.008,
+        0.378,
+        -0.207,
+        -0.217
+      ],
+      [
+        0.487,
+        0.092,
+        0.005,
+        -0.487
+      ],
+      [
+        0.738,
+        0.115,
+        -0.041,
+        -0.647
+      ],
+      [
+        0.164,
+        0.168,
+        -0.298,
+        -0.112
+      ],
+      [
+        0.254,
+        0.066,
+        0.001,
+        -0.099
+      ]
+    ],
+    "people": [
+      "polite, kind, cheerful, funny",
+      "polite, kind, serious, gloomy",
+      "rude, cheerful, funny",
+      "rude, cruel, gloomy"
+    ],
+    "loved_pairs": 2,
+    "hated_pairs": 2,
+    "frequency_check": {
+      "writes_75pct": 0.804,
+      "writes_25pct": 0.792
+    }
+  },
+  "nyquist": {
+    "agents": 300,
+    "G_star_min": 1.0439,
+    "G_star_median": 1.1026,
+    "G_star_max": 1.2861,
+    "max_abs_diff_nyquist_vs_eigenvalues_50_agents": 2.1e-06,
+    "box_corners_min_G_star": 1.0238,
+    "box_corner": {
+      "zeta_love": 0.45,
+      "zeta_missing": 0.45,
+      "zeta_anger": 0.45,
+      "omega_love": 0.04,
+      "omega_missing": 0.06,
+      "omega_anger": 0.075
+    }
+  }
+}

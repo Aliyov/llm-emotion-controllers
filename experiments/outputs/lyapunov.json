@@ -1,0 +1,20 @@
+{
+  "agents": 30,
+  "G_lmi_1person": {
+    "min": 1.0211906433105469,
+    "median": 1.0809459686279297,
+    "max": 1.201852798461914
+  },
+  "G_lmi_over_G_star": {
+    "min": 0.9338721223357381,
+    "max": 0.9875300656632781
+  },
+  "G_lmi_2people": {
+    "min": 0.5101146697998047,
+    "max": 0.5650520324707031
+  },
+  "default_G015_2people_all_certified": true,
+  "worst_corner_G_star": 1.0238,
+  "worst_corner_certified_G0.99": true,
+  "worst_corner_certified_G1.0": false
+}

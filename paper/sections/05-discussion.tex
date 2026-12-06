@@ -1,0 +1,59 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the model shows.}
+A small set of coupled second-order subsystems is enough to produce the behaviour we set out to
+describe. Love toward a person forms slowly when that person's way of writing fits the agent's
+taste, and hate forms when it does not. How often someone writes does not matter. Missing appears
+only when a loved person goes silent while others keep writing, and it fades as the attachment
+adapts. A random reunion reaction adds variety without any risk to stability. Every one of these
+behaviours comes from the structure of the model, not from rules written for each case.
+
+\paragraph{Stability as a design tool.}
+The stability results give a designer something concrete to check. The loop gain
+$G = k_L c_m c_{ma} c_{al}$ is a single number computed from four couplings, and $G < 1$ was
+enough for every temperament we tested. Two results are useful in practice. First, adaptation of
+the attachment is not only realistic but also stabilising: an agent that slowly accepts an absence
+tolerates a stronger missing--anger--love loop than one that never adapts, and the margin grows with
+the adaptation speed. Second, missing several people at once multiplies the loop gain by their
+number (Proposition~\ref{prop:many}). An agent with many users needs its missing-to-anger coupling
+scaled down accordingly, or it will reach the unstable regime, where the instability takes the form
+of slow, growing mood swings.
+
+\paragraph{Functional, not felt.}
+Nothing here implies that the agent feels anything. The subsystems are state variables with
+dynamics. They are ``emotions'' in a functional sense: they are caused by events, they persist,
+they interact and they change what the agent writes. The LLM in our experiments plays a character
+whose feelings are given to it in the prompt~\citep{shanahan2023roleplay}. This is also why the
+model is useful: it gives a designer explicit, inspectable control over the emotional behaviour of
+an agent, instead of leaving it to whatever the LLM does on its own.
+
+\paragraph{Ethics.}
+An agent that misses its user and becomes angry when the user leaves could be used to manipulate.
+Companion apps already simulate the AI's own distress to keep users
+engaged~\citep{defreitas2026companions}, and users of such apps form strong
+attachments~\citep{chu2025illusions}. We think a model like ours should only be deployed with clear
+limits. Missing and anger should change the tone of the agent, never be used to make the user feel
+guilty or responsible for the agent. The user should be able to see the agent's emotional state and
+switch the emotional layer off. The gains should be bounded so that no conversation pattern can
+drive the agent into an extreme state, which is exactly what the stability analysis makes
+checkable. We also excluded by design any taste for rudeness or cruelty.
+
+\paragraph{Limitations.}
+The model is linear apart from the gate and the rectifier, while human affect dynamics are at least
+partly nonlinear. The five traits are a small and arbitrary choice. Our LLM experiments use one small
+model, hand-written messages in English and scripted conversations, and the same model both scores
+the messages and writes the replies, so its own biases enter twice. We have no human evaluation of
+the replies. The conjecture that $G < 1$ is always sufficient is supported by a dense grid but not
+proved, and the parameter ranges are our choice.
+In the LLM experiment the emotional state clearly changed the replies, but the bridge from state to
+text is the weakest link. The state reaches the model as a few coarse words, the model weighs them in
+its own way (a low general mood made replies to a liked person subdued), and it sometimes invents
+events that the state does not contain. The scores from a 4-billion-parameter model are close to
+binary, and our automatic anger score misses anger that is cold rather than loud.
+
+\paragraph{Future work.}
+Natural next steps are steering vectors as the actuator instead of prompts, a proof of the
+conjecture, more people and longer time scales, emotions beyond the five used here, and a user
+study that checks whether people perceive the agent's behaviour as intended and whether the
+safeguards above are enough.

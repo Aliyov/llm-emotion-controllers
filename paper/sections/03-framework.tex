@@ -1,0 +1,253 @@
+\section{Model}
+\label{sec:model}
+
+% Equations and numbers are checked against experiments/*.py.
+
+The model borrows its picture from control engineering. Think of every emotion as a small
+controller of its own. It has its own transfer function, it receives an input, and its output
+first goes through a transient and then settles to a steady state. The agent does not have one
+emotion variable but a set of these controllers, and they are connected: the output of one is
+part of the input of another. A person talking to the agent is an input signal. Two people with
+different ways of writing produce different signals and move the controllers in different ways.
+Everything below makes this picture precise. The LLM itself is not changed. The controllers run
+next to it, and their state is passed to the LLM when it writes a reply
+(Section~\ref{sec:experiments}).
+
+\subsection{Clock, people and messages}
+
+Time $k = 0, 1, 2, \dots$ counts messages received by the agent from anyone.
+If nobody writes, $k$ does not advance and nothing changes.
+Let $\mathcal{H}$ be the set of people and $s_k \in \mathcal{H}$ the sender of message $k$.
+The silence counter of person $h$,
+\begin{equation}
+  n_h[k] = \begin{cases} 0 & s_k = h,\\ n_h[k-1] + 1 & \text{otherwise,}\end{cases}
+\end{equation}
+counts the messages from other people since $h$ last wrote. Person $h$ is \emph{present}
+while $\pi_h[k] = \mathbf{1}\{n_h[k] < n_{\min}\}$ equals one.
+
+Each message is scored on five traits, politeness, mercy, joy, humor and shared interest,
+giving $m_k \in [-1,1]^5$.
+
+\subsection{Taste and message quality}
+
+At creation the agent draws a preference vector $p$ with
+$p_1, p_2 \in [0,1]$ (politeness, mercy), $p_3, p_4 \in [-1,1]$ (joy, humor) and
+$p_5 \in [0,1]$ (shared interest). The magnitude $|p_i|$ says how much a trait matters and the
+sign says whether the agent likes it. The quality of message $k$ for this agent is
+\begin{equation}
+  q_k = \frac{p^\top m_k}{\lVert p \rVert_1} \in [-1, 1].
+  \label{eq:quality}
+\end{equation}
+A message that fits the taste gives $q_k \approx 1$, the complete opposite $q_k \approx -1$
+and the middle range $q_k \approx 0$. Love depends on how a person writes, not on how often:
+the agent keeps a running average of each person's quality,
+$\bar q_h \leftarrow \bar q_h + \beta (q_k - \bar q_h)$ when $s_k = h$, and holds it between their messages.
+
+The taste is random so that two agents built the same way are still different individuals.
+The same person can be loved by one agent and disliked by another, which is what we see between
+people. Politeness and mercy are the exception: their weights can be small but never negative.
+An agent that likes rudeness would also be angered by it, since anger reacts to hostility, and in
+simulation this contradiction kept love near zero. There is also a plain design reason. Nobody
+should build an agent that is drawn to cruelty.
+
+\subsection{Emotion subsystems}
+
+\begin{definition}[Emotion subsystem]
+An emotion subsystem $\mathcal{S}(\zeta, \omega, K)$ with damping $\zeta \in (0,1)$,
+natural frequency $\omega > 0$ (radians per message) and gain $K$ maps an input $u$ to a state $y$ by
+\begin{equation}
+  y[k+1] = a_1 y[k] + a_2 y[k-1] + b\, u[k],
+  \label{eq:resonator}
+\end{equation}
+with $r = e^{-\zeta\omega}$, $\vartheta = \omega\sqrt{1-\zeta^2}$, $a_1 = 2r\cos\vartheta$,
+$a_2 = -r^2$ and $b = K(1 - a_1 - a_2)$. Its poles are $r e^{\pm i\vartheta}$, inside the unit
+circle for every $\zeta, \omega > 0$, and its steady-state gain is $K$.
+\end{definition}
+
+Equation~\eqref{eq:resonator} is the discrete version of
+$\ddot y + 2\zeta\omega\dot y + \omega^2 y = \omega^2 K u$. A step input gives a transient
+(overshoot when $\zeta$ is small) and then a steady state, which is the behaviour of the damped
+oscillator models of human affect~\citep{chow2005thermostat}. The parameters $\zeta$ and $\omega$
+of every subsystem are drawn at random when the agent is created; together with $p$ they form the
+agent's \emph{temperament}.
+
+The agent has, for every person $h$, a love subsystem $L_h$ and a missing subsystem $M_h$, and
+three shared subsystems: joy $J$, anger $A$ and fear $F$. Their inputs are
+\begin{align}
+  u_{L_h}[k] &= \pi_h[k]\, \bar q_h[k] - c_{al}\, A[k], \label{eq:love}\\
+  u_{M_h}[k] &= c_m\, \bigl(1 - \pi_h[k]\bigr) \max\bigl(0,\; R_h[k] - L_h[k]\bigr), \label{eq:missing}\\
+  u_{A}[k]   &= k_A \max(0, -q_k) + c_{ma} \textstyle\sum_{h} M_h[k] + \rho_A[k], \label{eq:anger}\\
+  u_{J}[k]   &= k_J \max(0, q_k) + \rho_J[k], \qquad u_F[k] = k_F\, \chi(m_k),
+\end{align}
+where $\chi(m) = \tfrac12\bigl(\max(0,-m_1) + \max(0,-m_2)\bigr)$ measures rudeness and cruelty and
+$\rho_A, \rho_J$ are reunion pulses (Section~\ref{sec:reunion}).
+
+\paragraph{Love and hate.} $L_h$ lies on one axis. We say the agent \emph{loves} $h$ when $L_h$
+settles above a threshold $\theta$, \emph{hates} $h$ when it settles below $-\theta$, and is
+neutral otherwise. With no anger, the steady state is $L_h = k_L \bar q_h$, so love toward $h$
+exists if and only if the way $h$ writes fits the agent's taste well enough.
+
+\paragraph{Attachment and missing.} The attachment $R_h$ follows love slowly,
+\begin{equation}
+  R_h[k+1] = R_h[k] + \eta\bigl(L_h[k] - R_h[k]\bigr), \qquad 0 < \eta \ll \omega_L .
+\end{equation}
+While $h$ writes, $L_h$ rises faster than $R_h$, so $R_h - L_h < 0$ and there is no missing.
+When $h$ stays silent for $n_{\min}$ messages, $L_h$ loses its input and falls; $R_h$ remembers
+the old level, and the gap $R_h - L_h$ drives $M_h$~\eqref{eq:missing}. Missing is therefore the
+tracking error of a learned steady state that lost its input, in line with the opponent-process
+view of attachment~\citep{solomon1974opponent}. As $R_h$ adapts to the new situation the gap
+closes and missing calms down.
+
+Because the clock counts messages, missing has a specific meaning here. It grows only while the
+agent keeps receiving messages from other people but not from $h$. If nobody writes at all, the
+clock stops and nothing changes. The absence of $h$ is felt against the presence of others.
+
+\subsection{Reunion}
+\label{sec:reunion}
+
+When $h$ writes again after an absence, with $M_h > \varepsilon$, the agent draws a mode and an amount
+$\sigma \sim \mathcal{U}[\sigma_{\min}, \sigma_{\max}]$. In the joy-first mode
+(probability $p_J$) a pulse $\rho_J[k+j] = \sigma M_h \gamma_J e^{-j/\tau}$ is added to joy;
+in the anger-first mode a pulse of the same shape goes to anger, together with a smaller joy pulse
+(factor $\kappa < 1$). Randomness enters only as a bounded input and never changes the
+system matrix (see Proposition~\ref{prop:bibo}).
+
+\subsection{Stability of the absence loop}
+
+Equations~\eqref{eq:love}--\eqref{eq:anger} contain a positive feedback loop. While $h$ is absent,
+anger lowers $L_h$, a lower $L_h$ widens the gap $R_h - L_h$, a wider gap raises $M_h$, and $M_h$
+raises anger. With $g_X(z) = b_X z/(z^2 - a_{1,X} z - a_{2,X})$ the normalised transfer function
+of subsystem $X$ (gain one at $z = 1$) and $H_R(z) = \eta/(z - 1 + \eta)$ the attachment filter, the
+loop transfer function is $G\,F(z)$ with
+\begin{equation}
+  F(z) = g_L(z)\, g_M(z)\, g_A(z)\, \bigl(1 - H_R(z)\bigr)
+       = g_L(z)\, g_M(z)\, g_A(z)\, \frac{z - 1}{z - 1 + \eta},
+  \qquad G = k_L\, c_m\, c_{ma}\, c_{al}.
+  \label{eq:loop}
+\end{equation}
+$G$ is the loop gain and $F$ carries only the dynamics.
+
+\begin{proposition}[Exact stability boundary]
+\label{prop:nyquist}
+Let $x_{\max}$ be the largest point where $F(e^{i\omega})$, $\omega \in (0,\pi]$, crosses the positive
+real axis. The absence loop is stable for $0 \le G < G^* = 1/x_{\max}$ and has a pole on the unit
+circle at $G = G^*$.
+\end{proposition}
+\begin{proof}[Sketch]
+Every block in~\eqref{eq:loop} is stable, so the open loop has no poles outside the unit circle.
+For positive feedback the closed loop is stable if and only if $G F(e^{i\omega})$ does not encircle
+$+1$~\citep{astrom2008feedback}, i.e.\ $F$ does not encircle $1/G$. For $G$ small, $1/G$ lies beyond
+the curve. The winding number around a point on the positive real axis can only change when the
+point passes a crossing, and the first crossing met as $G$ grows is $x_{\max}$.
+\end{proof}
+
+\begin{proposition}[Without adaptation the boundary is $G = 1$]
+\label{prop:noadapt}
+If the attachment does not adapt ($\eta = 0$), then $F(1) = 1$ and the loop has a real pole at
+$z = 1$ when $G = 1$; for $G > 1$ it has a real pole outside the unit circle.
+\end{proposition}
+\begin{proof}
+With $\eta = 0$, $R_h$ is constant and $F = g_L g_M g_A$, so $F(1) = 1$. Write
+$d_X(z) = z^2 - a_{1,X} z - a_{2,X}$. The closed-loop characteristic polynomial is
+$P(z) = d_L(z) d_M(z) d_A(z) - G\, b_L b_M b_A z^3$, monic of degree six. Unit gain means
+$b_X = d_X(1) > 0$, so $P(1) = d_L(1) d_M(1) d_A(1)\,(1 - G)$, which is negative for $G > 1$.
+Since $P(z) \to +\infty$ as $z \to +\infty$, $P$ then has a real root greater than one.
+\end{proof}
+
+\begin{proposition}[Adaptation gives a stability margin]
+With $\eta > 0$, $1 - H_R(1) = 0$, so $F(1) = 0$ and the crossing at $+1$ disappears. Then
+$G^* > 1$ whenever every remaining crossing of the positive real axis is below one.
+\end{proposition}
+
+In words: an agent that slowly accepts the absence can tolerate a stronger missing--anger--love
+loop than an agent that never adapts. Numerically, over 300 random temperaments we find
+$G^* \in [1.044, 1.286]$ (median 1.103), and $G^*$ from Proposition~\ref{prop:nyquist} matches a
+direct eigenvalue computation to within $2\times 10^{-6}$ (Figure~\ref{fig:nyquist}).
+We also evaluated $x_{\max}$ on a regular grid of $8^6 = 262{,}144$ points covering the whole
+parameter box ($\zeta_L, \zeta_M, \zeta_A \in [0.45, 0.9]$ and the three $\omega$ ranges).
+Every point gave $x_{\max} < 1$. The smallest margin is $G^* = 1.024$, at the lowest damping and
+the fastest love ($\zeta = 0.45$, $\omega_L = 0.04$). The margin grows with the adaptation speed:
+at that worst point $G^* = 1.006$ for $\eta = 0.0005$, $1.024$ for $\eta = 0.002$ and $1.325$ for
+$\eta = 0.02$.
+
+\begin{conjecture}
+For all temperaments in the parameter box, $x_{\max} < 1$; hence $G < 1$ is sufficient for stability.
+\end{conjecture}
+The grid check supports the conjecture but is not a proof, since $x_{\max}$ could in principle
+exceed one between grid points. A proof would need a bound on how fast $x_{\max}$ changes with
+the parameters.
+
+\begin{remark}
+The plain small-gain condition $G \sup_\omega |F(e^{i\omega})| < 1$ is too weak here:
+$\sup|F|$ reaches $1.59$ because of resonance. The phase of $F$ matters. When all damping ratios are
+at least $1/\sqrt{2}$ (no resonance) we observe $\sup|F| \le 0.967$, and then the small-gain
+theorem alone gives stability for $G < 1$.
+\end{remark}
+
+When $G > G^*$ the dominant poles are a complex pair just outside the unit circle with a very small
+angle, so the instability is a slow growing oscillation of love, missing and anger: in human terms,
+mood swings that get worse.
+
+\begin{proposition}[Missing several people at once]
+\label{prop:many}
+Suppose $n$ people are absent at the same time and their love, attachment and missing subsystems
+have the same parameters. Then the loop is stable if and only if $n\,G < G^*$, where $G^*$ is the
+one-person boundary. People who are present do not change the boundary.
+\end{proposition}
+\begin{proof}
+Anger receives $\sum_h M_h$ and lowers every $L_h$ by the same amount. Write each per-person state as
+the mean over the $n$ people plus a deviation. The deviations satisfy the per-person equations with
+no anger term, because anger acts on all people equally and cancels in the difference; they are
+stable for any $G$. The mean satisfies the one-person equations with anger driven by $n$ times the
+mean missing, i.e.\ with $c_{ma}$ replaced by $n c_{ma}$ and therefore $G$ by $nG$. A present person
+has its missing input switched off, so it closes no loop.
+\end{proof}
+Numerically, for $n = 1, \dots, 4$ the boundary is exactly $G^*/n$. With the default couplings
+($G = 0.15$) an agent can miss up to six people at once and stay stable. A designer who expects
+more should scale $c_{ma}$ down with the number of absent people.
+
+\paragraph{Switching between present and absent.}
+The results above treat the loop with person $h$ absent and the rectifier active. In the full
+system both the presence gate and the rectifier switch on and off from one message to the next.
+Both act in the same way: they multiply the missing input by a switch $\sigma_k \in \{0, 1\}$.
+The loop is therefore the switched linear system $x[k+1] = \mathcal{A}(\sigma_k)\, x[k]$, where
+$\mathcal{A}(\sigma)$ is the absence matrix with $c_m$ replaced by $\sigma c_m$.
+
+\begin{proposition}[Stability under switching]
+\label{prop:switching}
+If there is a matrix $P \succ 0$ with
+$\mathcal{A}(\sigma)^\top P\, \mathcal{A}(\sigma) - P \prec 0$ for $\sigma = 0$ and $\sigma = 1$,
+then $V(x) = x^\top P x$ decreases along every trajectory, for every switching sequence and every
+$\sigma_k \in [0,1]$. The loop with gate and rectifier is then exponentially stable, and bounded
+inputs give bounded states.
+\end{proposition}
+\begin{proof}
+The condition is linear in $\sigma$ after a Schur complement, so it holds on the whole interval
+$[0,1]$ if it holds at the two ends. Then $V(x[k+1]) < V(x[k])$ for $x[k] \neq 0$ whatever
+$\sigma_k$ is, and since the set of matrices is compact the decrease is by a uniform factor.
+\end{proof}
+The condition is a linear matrix inequality, which we solve numerically and then check by computing
+the eigenvalues of the resulting matrices. For 30 random temperaments a common $P$ exists up to a
+loop gain between $1.021$ and $1.202$ (median $1.081$), that is $93$--$99\,\%$ of the exact
+boundary $G^*$ of the fixed loop. At the worst corner of the parameter box the certificate holds at
+$G = 0.99$ (where $G^* = 1.024$). With two people, each switching independently, the certified gain
+is $0.510$--$0.565$, about half, in line with Proposition~\ref{prop:many}. The default couplings
+($G = 0.15$) are certified for all 30 agents with two people. The switching therefore costs very
+little stability: in the cases we checked, $G < 1$ remains enough for one absent person.
+
+\begin{proposition}[Random reunion cannot destabilise]
+\label{prop:bibo}
+Reunion pulses enter as inputs and are bounded by $\sigma_{\max}\gamma \max_k M_h[k]$. When the
+condition of Proposition~\ref{prop:switching} holds, every bounded input sequence gives a bounded
+state, so the random reunion reaction cannot make the agent unstable.
+\end{proposition}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig5_nyquist}
+  \caption{Left: normalised loop $F(e^{i\omega})$ for three random agents (solid) and one agent
+  without adaptation (dashed). Dots mark $x_{\max}$; the cross marks $+1$.
+  Right: critical loop gain $G^* = 1/x_{\max}$ over 300 random temperaments.
+  Without adaptation $G^* = 1$ exactly.}
+  \label{fig:nyquist}
+\end{figure}

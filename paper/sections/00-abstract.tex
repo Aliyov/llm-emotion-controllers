@@ -1,0 +1,17 @@
+Chat agents built on large language models (LLMs) express emotions all the time, but usually
+nothing in the system tracks how the agent feels about a particular person over time. We take a view
+from automatic control and model each emotion as a small controller of its own: a second-order
+subsystem that responds to an input with a transient and then settles. The controllers are coupled
+and driven by the way people write. Love and hate toward a person grow slowly from how well that
+person's messages fit a random taste of the agent, independent of how often the person writes.
+Missing is the gap between a slowly adapting attachment and current love once the person goes
+silent, and it feeds anger, which in turn lowers love. We show that this loop has an exact stability
+boundary $G^* = 1/x_{\max}$, read from its Nyquist curve. Without adaptation of the attachment the
+boundary is exactly $G = 1$; with adaptation it lies above one, so an agent that slowly accepts an
+absence is more stable. Missing $n$ people at once divides the boundary by $n$, and a common
+Lyapunov function shows that switching between presence and absence costs almost no stability.
+In simulation the model produces love, hate, missing and a randomised reunion reaction. In a closed
+loop with Qwen3-4B, where the LLM scores real messages and receives the resulting state in its prompt,
+the warmth of its replies to the same greeting ranges from $0.91$ for a liked person to $-1.00$ for a
+disliked one, against $1.00$ for everyone without the state. We make no claim that the agent feels
+anything, and we discuss how such a model could be misused to manipulate users.

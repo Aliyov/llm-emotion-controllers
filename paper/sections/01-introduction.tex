@@ -1,0 +1,54 @@
+\section{Introduction}
+\label{sec:intro}
+
+Chat agents built on large language models talk about feelings all the time. They apologise, show
+sympathy and sound happy to see a user again. Users respond to this; many form real attachments to
+companion chatbots~\citep{chu2025illusions,defreitas2026companions}. Yet in most systems these
+emotions have no state behind them. Each reply is produced from the prompt and the conversation so
+far, and nothing in the system tracks how the agent feels about a particular person, how that
+feeling built up, or what should happen when the person stops writing.
+
+Affective computing has long argued that machines dealing with people need some model of
+emotion~\citep{picard1997affective}, and several recent agent systems keep an explicit affective
+state between turns~\citep{wang2023humanoid,fu2026sentipolis,subaharan2026explicit}. These states
+are usually one global mood vector, updated by smoothing. Human emotions are richer in two ways that
+matter for a conversational agent. They are directed at specific people, and they interact: losing
+contact with someone we are attached to produces missing, and missing that lasts can turn into
+anger.
+
+We take a view from automatic control. Each emotion is treated as a small controller of its own,
+with its own transfer function: an input moves it, it goes through a transient, and it settles to a
+steady state. The agent has several such controllers, connected to each other. A person talking to
+the agent is an input signal, and the way that person writes, more than how often, decides how the
+controllers move. In this picture love toward a person is a steady state that the person's
+messages have driven up. Missing is the error that appears when that input disappears. Coupling
+missing to anger and anger back to love creates a feedback loop, and a feedback loop can become
+unstable.
+
+This view makes it possible to state and check properties that are hard to even phrase for a
+prompt-only agent: whether an emotion settles, how long it takes, and whether a combination of
+couplings can drive the agent into runaway anger.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item A model of an agent's emotions as coupled second-order subsystems driven by conversation
+  signals, with love and hate toward each person set by how well that person's messages fit a random
+  taste, and missing defined as the tracking error between a slowly adapting attachment and current
+  love (Section~\ref{sec:model}).
+  \item A stability analysis of the missing--anger--love loop. Its exact boundary is $G^* = 1/x_{\max}$,
+  read from the Nyquist curve. Without adaptation of the attachment the boundary is exactly $G = 1$;
+  with adaptation it moves above one, so an agent that slowly accepts an absence is more stable.
+  Missing $n$ people at once divides the boundary by $n$. A dense grid over the parameter space
+  supports the conjecture that $G < 1$ is always sufficient, and a common quadratic Lyapunov
+  function shows that switching between presence and absence costs almost no stability.
+  \item Simulations of love, hate, missing and a randomised reunion reaction, and a closed loop in
+  which a small open LLM scores real messages, the scores drive the model, and the emotional state
+  conditions the LLM's replies (Section~\ref{sec:experiments}).
+\end{itemize}
+With the emotional state in the prompt, a 4-billion-parameter model answers the same greeting with
+warmth $0.91$ to a liked person and $-1.00$ to a disliked one, where the same model without the state
+answers everyone with warmth $1.00$.
+
+We make no claim that the agent feels anything. The emotions here are functional state variables,
+and Section~\ref{sec:discussion} discusses how a model of an agent that misses its users could be
+misused, and what limits a deployment should respect.

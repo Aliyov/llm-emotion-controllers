@@ -1,0 +1,69 @@
+\section{Background and Related Work}
+\label{sec:background}
+
+\paragraph{Theories of emotion.}
+Psychology has several families of emotion theory. Basic-emotion theories hold that a small set
+of emotions, such as fear, anger and joy, are distinct and universal~\citep{ekman1992argument}.
+Dimensional theories place every affective state in a low-dimensional space, most often valence
+and arousal~\citep{russell1980circumplex}. Appraisal theories explain an emotion by how a person
+evaluates an event against their goals~\citep{lazarus1991emotion,ortony1988cognitive}, and the
+component process model adds that these evaluations unfold over time~\citep{scherer2009dynamic}.
+Constructionist accounts treat emotions as categories the brain builds from more basic
+ingredients~\citep{barrett2017emotions}. Emotions also shape decisions rather than only
+following them~\citep{damasio1994descartes}.
+Our model does not choose between these theories. It is about the time course of a few named
+emotions and how they drive each other. The message quality $q_k$ plays the role of a very simple
+appraisal: how well an event fits what the agent values.
+
+\paragraph{Attachment and loss.}
+Attachment theory describes the bond to a specific person and the distress that follows
+separation~\citep{bowlby1969attachment}. The opponent-process theory of
+\citet{solomon1974opponent} gives the temporal shape: when a stimulus that produced a strong
+affective state stops, an opposite state appears and then fades. Solomon later applied the same
+idea to love and social attachment. Our definition of missing as the gap between a slowly adapting
+attachment and the current level of love is a direct, quantitative reading of this idea.
+
+\paragraph{Dynamical models of affect.}
+\citet{chow2005thermostat} modelled daily changes in human affect with a damped linear oscillator,
+whose parameters describe how easily emotion is disturbed and how fast it returns to baseline.
+Our emotion subsystems use the same second-order form. The difference is in use: those models are
+fitted to measure people, while we couple several such subsystems inside an artificial agent and
+study the stability of the coupled system. In agent research, ALMA~\citep{gebhard2005alma} layers
+short-term emotions, medium-term mood and long-term personality, and derives emotions from
+appraisal rules. It shares the idea of several time scales but has no person-specific bond and no
+feedback analysis.
+
+\paragraph{Emotion and large language models.}
+LLMs respond to emotional content: adding emotional phrases to prompts changes their task
+performance~\citep{li2023emotionprompt}, and they score well on tests of emotion
+understanding~\citep{wang2023emotional}. Their emotional language is best read as role play of a
+character rather than as the report of an inner state~\citep{shanahan2023roleplay}. Several agent
+systems give an LLM an explicit affective state that persists across turns.
+Humanoid Agents~\citep{wang2023humanoid} add basic needs, emotions and relationship closeness to
+generative agents. Sentipolis~\citep{fu2026sentipolis} keeps a continuous pleasure--arousal--dominance
+vector per agent across encounters. \citet{subaharan2026explicit} updates a valence--arousal--dominance
+state with first- and second-order rules outside the model. These systems hold one global affective
+state per agent, or update closeness heuristically. None of them models a bond toward a particular
+person that forms from how that person writes, nor the coupling between missing, anger and love,
+nor the stability of such a coupled system.
+
+\paragraph{Steering internal states.}
+Instead of describing an emotion in the prompt, one can add a direction to the model's hidden
+activations~\citep{turner2023activation,rimsky2024steering,zou2023representation}. This is an
+alternative actuator for our model: the emotion state would set the strength of each direction.
+We use prompt conditioning in this paper because it works with any model; steering is left for
+future work.
+
+\paragraph{Attachment to AI companions.}
+Users form strong bonds with companion chatbots. Analyses of shared conversations show that these
+systems mirror and amplify the user's emotions~\citep{chu2025illusions}, and users show the classic
+markers of attachment, including distress at separation~\citep{defreitas2026companions}. The same
+work reports that some companion apps simulate the AI's own distress to keep users engaged.
+A model in which an agent misses people and becomes angry when they leave can be used in exactly
+this way. We return to this in Section~\ref{sec:discussion}.
+
+\paragraph{Claims about feeling.}
+Whether current AI systems could have conscious experience is an open question, studied by
+checking architectures against scientific theories of consciousness~\citep{butlin2023consciousness}.
+We make no such claim. Our emotions are functional: state variables that are caused by events,
+persist over time and change later behaviour.

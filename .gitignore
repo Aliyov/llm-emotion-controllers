@@ -1,0 +1,29 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.blg
+*.bbl
+paper/main.pdf
+arxiv-submission.tar.gz
+
+# Python
+__pycache__/
+.venv/
+.venv-llm/
+*.pyc
+
+# Experiment outputs that are large
+experiments/cache/
+experiments/outputs/*.pt
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+.pytest_cache/
+paper-overleaf.zip

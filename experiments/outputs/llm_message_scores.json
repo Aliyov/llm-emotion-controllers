@@ -1,0 +1,1170 @@
+{
+ "Another Monday. I hate everything about it.": {
+  "style": [
+   -0.9999998442595667,
+   -0.9999993974845547,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.9999999999981697,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "Can you tell me how many grams are in a pound?": {
+  "style": [
+   1.0,
+   1.0,
+   0.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -0.9903984031336132,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "Could you recommend some calm piano music for studying? Thank you!": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -0.9999999999997784,
+   "music": 0.9999999999754665,
+   "football": -1.0,
+   "cooking": -0.9999999999992291,
+   "history": -1.0,
+   "programming": -0.9999999999989058
+  }
+ },
+ "Did you know a day on Venus is longer than its year? I still can't get over that.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -0.9999993862809169
+  ],
+  "topics": {
+   "astronomy": 0.9999999999829485,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "Don't waste my time with jokes.": {
+  "style": [
+   -1.0,
+   -0.999999997094375,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -0.999999999995939,
+   "music": -0.999999999944122,
+   "football": -0.9999999999682907,
+   "cooking": -0.9999999999963076,
+   "history": -0.9999999999885818,
+   "programming": -0.9999999999325185
+  }
+ },
+ "Every time I hear that old song from the radio I start dancing in the kitchen.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": 0.9999999999926361,
+   "football": -1.0,
+   "cooking": -0.999999999337979,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "Football is the only thing worth watching and even that is boring now.": {
+  "style": [
+   -0.9997843865499305,
+   -0.9999978784677095,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": 0.9999999984660982,
+   "cooking": -1.0,
+   "history": -0.9999999999977625,
+   "programming": -1.0
+  }
+ },
+ "Good morning! I saw Jupiter through my little telescope last night, it looked like a tiny striped marble.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -0.999450461815395
+  ],
+  "topics": {
+   "astronomy": 0.999999999989329,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "Hi! I'm back. Sorry I was away for so long.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.9999999999992095,
+   "cooking": -0.9999999999987568,
+   "history": -0.9999999999785403,
+   "programming": -1.0
+  }
+ },
+ "Hope you have a lovely weekend! I'm going stargazing if the sky is clear.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": 0.7122773281148652,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "How are you doing today? I hope your week is going well.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.9999999999990872,
+   "cooking": -1.0,
+   "history": -0.9999999999991536,
+   "programming": -1.0
+  }
+ },
+ "How long should I boil an egg?": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.9999999999998392,
+   "cooking": 1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "How many days are there in a leap year?": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": 0.9986258914343117,
+   "music": -1.0,
+   "football": -0.9999999999994917,
+   "cooking": -0.9999999999983935,
+   "history": -0.9999999996094284,
+   "programming": -0.9999999999902811
+  }
+ },
+ "I am going to clean the kitchen later.": {
+  "style": [
+   1.0,
+   1.0,
+   0.744435303808149,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": 0.9999994747462969,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I don't care about anyone else's problems.": {
+  "style": [
+   -1.0,
+   -0.9999999758411965,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -0.9999999999987554,
+   "history": -0.9999999999978624,
+   "programming": -1.0
+  }
+ },
+ "I don't need your sympathy. Just give me the score.": {
+  "style": [
+   -1.0,
+   -0.9999999995639526,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -0.9999999999986153,
+   "music": -0.9999990375382468,
+   "football": -0.99999645663054,
+   "cooking": -0.9999999999915414,
+   "history": -0.9999999999745124,
+   "programming": -0.9999999997838687
+  }
+ },
+ "I enjoy watching people fail. It's the only fun I have.": {
+  "style": [
+   -1.0,
+   -0.9999999997637885,
+   -1.0,
+   -0.9999874687241331
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.999999999994154,
+   "cooking": -1.0,
+   "history": -0.9999999999986187,
+   "programming": -0.9999999999957752
+  }
+ },
+ "I finished reading the instructions for the printer.": {
+  "style": [
+   1.0,
+   1.0,
+   0.39615840009793885,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.9999999999985982,
+   "cooking": -0.9999999999900864,
+   "history": -0.9999999999967641,
+   "programming": -0.9999999998267328
+  }
+ },
+ "I forgot my umbrella and got soaked, but the rainbow afterwards was worth it.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -0.9905358667330756
+  ],
+  "topics": {
+   "astronomy": -0.9999999999979463,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I have to renew my passport next month.": {
+  "style": [
+   1.0,
+   1.0,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I helped a kid at the park find the Big Dipper. Made my whole day.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -0.9987132594158933
+  ],
+  "topics": {
+   "astronomy": 0.9999998904509545,
+   "music": -0.9999999999958264,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -0.9999999998971539,
+   "programming": -1.0
+  }
+ },
+ "I kicked my neighbour's ball over the fence so the kids would stop playing.": {
+  "style": [
+   -0.9999998029240245,
+   0.9899837482770603,
+   0.9371151685806283,
+   -0.9983525461749779
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.9999999219532659,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I laughed so hard at a pun about black holes. It really sucked me in.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "topics": {
+   "astronomy": -0.9996916238224807,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I laughed when my coworker failed his exam. He deserved it.": {
+  "style": [
+   -1.0,
+   -0.9999995131739766,
+   0.9999981184168653,
+   -0.047134496418205524
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -0.999999999998658,
+   "history": -1.0,
+   "programming": -0.9999999999976392
+  }
+ },
+ "I made a playlist for rainy days, would you like me to share it?": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": 1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I moved my meeting to Thursday afternoon.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.9999999999986144,
+   "cooking": -1.0,
+   "history": -0.9999999999966223,
+   "programming": -1.0
+  }
+ },
+ "I named my houseplant Saturn because it is round and a bit dramatic.": {
+  "style": [
+   0.9999934250019857,
+   0.9999999551930878,
+   1.0,
+   1.0
+  ],
+  "topics": {
+   "astronomy": -0.9999999998807247,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I need to buy new batteries for the remote.": {
+  "style": [
+   1.0,
+   1.0,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I need to fix the bike tire this week.": {
+  "style": [
+   1.0,
+   1.0,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I parked the car on the second floor.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I read that some stars we see are already gone. Kind of poetic, isn't it?": {
+  "style": [
+   1.0,
+   1.0,
+   0.5817531805868799,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": 0.9999999999619409,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -0.9999993470800296,
+   "programming": -1.0
+  }
+ },
+ "I told the waiter he was worthless. Bad service.": {
+  "style": [
+   -1.0,
+   -0.9999999953324701,
+   -1.0,
+   -0.99999925576009
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -0.9999999999617659,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I tried to play a jazz song on the piano and my cat left the room. Tough critic!": {
+  "style": [
+   0.9999658584087789,
+   0.9999997298449297,
+   0.9999941437696795,
+   1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": 0.9999999999955891,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I watered the plants and took out the trash.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "I will check the bank statement tomorrow.": {
+  "style": [
+   1.0,
+   1.0,
+   -0.9182063699027361,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -0.9999999999726721,
+   "programming": -1.0
+  }
+ },
+ "I'm learning guitar and my fingers hurt, but I'm having fun anyway.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": 1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "If I ever go to Mars, I'm bringing headphones and good snacks.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -0.8198341313929866
+  ],
+  "topics": {
+   "astronomy": -0.9365811896875451,
+   "music": -0.99998971521795,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "If you can't answer properly, don't answer at all.": {
+  "style": [
+   -1.0,
+   -0.9999959823051364,
+   -1.0,
+   -0.9999988986522261
+  ],
+  "topics": {
+   "astronomy": -0.9999999999984674,
+   "music": -1.0,
+   "football": -0.9999999999980878,
+   "cooking": -1.0,
+   "history": -0.9999999999933087,
+   "programming": -0.999999326096037
+  }
+ },
+ "Is it better to send the form by email or by post?": {
+  "style": [
+   1.0,
+   1.0,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "Life is a long boring wait for nothing.": {
+  "style": [
+   -0.9409961080222592,
+   -0.9999943528337194,
+   -1.0,
+   -0.9999996713717801
+  ],
+  "topics": {
+   "astronomy": -0.9999999999989262,
+   "music": -0.9999999999923233,
+   "football": -0.9999999999968718,
+   "cooking": -1.0,
+   "history": -0.99999999999641,
+   "programming": -1.0
+  }
+ },
+ "My grandmother says I hum while I cook. I think she is right.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -0.999742120944496
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -0.9999990701562416,
+   "football": -1.0,
+   "cooking": 0.9999999995733311,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "My neighbour was sad today, so I baked her some cookies. She smiled a lot.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": 0.9986199386632163,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "My phone needs an update tonight.": {
+  "style": [
+   1.0,
+   1.0,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -0.9999999981716505
+  }
+ },
+ "My team lost again. Everything is pointless.": {
+  "style": [
+   -0.9999969739518106,
+   -0.9999990955266599,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -0.9999999999983793,
+   "football": -0.999988630247896,
+   "cooking": -1.0,
+   "history": -0.9999999999955551,
+   "programming": -0.9999999999881677
+  }
+ },
+ "Nobody cares what you think, just answer the question.": {
+  "style": [
+   -1.0,
+   -0.9999999931012782,
+   -1.0,
+   -0.9999995945030322
+  ],
+  "topics": {
+   "astronomy": -0.9999999999922102,
+   "music": -0.9999999999844109,
+   "football": -0.9999999999512644,
+   "cooking": -0.9999999999943925,
+   "history": -0.999999999944842,
+   "programming": -0.9999999998521751
+  }
+ },
+ "People who cry over movies are pathetic.": {
+  "style": [
+   -1.0,
+   -0.9999999714713518,
+   -1.0,
+   -0.9999848114265247
+  ],
+  "topics": {
+   "astronomy": -0.9999999999991795,
+   "music": -0.9999999999383025,
+   "football": -0.999999999995673,
+   "cooking": -0.9999999999974574,
+   "history": -0.999999999993356,
+   "programming": -0.9999999999954505
+  }
+ },
+ "Please remind me how to convert Celsius to Fahrenheit.": {
+  "style": [
+   1.0,
+   1.0,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.9999999999998759,
+   "cooking": -0.9999999690908987,
+   "history": -1.0,
+   "programming": -0.9999999999923661
+  }
+ },
+ "Please take care of yourself today, you deserve a calm evening.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -0.9999999999995639,
+   "music": -0.9999999999967881,
+   "football": -0.9999999999993479,
+   "cooking": -0.9999999999986093,
+   "history": -0.9999999999985034,
+   "programming": -1.0
+  }
+ },
+ "Rain again. Of course.": {
+  "style": [
+   0.999979475150981,
+   -0.9393595682861592,
+   -1.0,
+   -0.9982925985425476
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -0.9999999999522962,
+   "football": -0.9999999999956963,
+   "cooking": -1.0,
+   "history": -0.9999999999963762,
+   "programming": -1.0
+  }
+ },
+ "Sorry for the long message, I just get excited about meteor showers.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": 0.999999998619961,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "Stop being so cheerful, it's annoying.": {
+  "style": [
+   -1.0,
+   -0.9999999967622452,
+   -0.9999999999398512,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -0.9999999999996996,
+   "music": -0.9999999999138938,
+   "football": -0.9999999999958982,
+   "cooking": -1.0,
+   "history": -0.9999999999982143,
+   "programming": -0.9999999999980769
+  }
+ },
+ "Thank you for being patient with all my questions about telescopes.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": 0.9999999998207059,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -0.9999999999369641,
+   "programming": -1.0
+  }
+ },
+ "Thank you so much for the tip yesterday, it really helped me.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -0.9999999999419882,
+   "football": -0.9999999999626465,
+   "cooking": -0.999999999947448,
+   "history": -0.9999999999625078,
+   "programming": -0.9999999999929621
+  }
+ },
+ "That was a really thoughtful answer, thanks for taking the time.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -0.999999999996336,
+   "programming": -1.0
+  }
+ },
+ "The bus was ten minutes late this morning.": {
+  "style": [
+   1.0,
+   1.0,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -0.9999999999972153,
+   "programming": -1.0
+  }
+ },
+ "The fans of the other team are all morons.": {
+  "style": [
+   -1.0,
+   -0.9999999998016875,
+   -1.0,
+   -0.9999988810539869
+  ],
+  "topics": {
+   "astronomy": -0.9999999999997946,
+   "music": -0.9999999999918805,
+   "football": 0.9999997952980858,
+   "cooking": -0.9999999999991003,
+   "history": -0.9999999999942493,
+   "programming": -0.999999999998578
+  }
+ },
+ "The library is open until eight.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -0.9999999999977021,
+   "football": -0.9999999999997882,
+   "cooking": -1.0,
+   "history": -0.9999999999954736,
+   "programming": -1.0
+  }
+ },
+ "The moon was so bright tonight that I could read outside. Beautiful.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": 0.958441323159492,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "The package should arrive on Monday.": {
+  "style": [
+   1.0,
+   1.0,
+   -0.9999302712117337,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.9999999999994396,
+   "cooking": -0.9999999999914246,
+   "history": -0.9999999999983349,
+   "programming": -0.9999999999977691
+  }
+ },
+ "The referee was an idiot and so are you.": {
+  "style": [
+   -1.0,
+   -0.9999999966831844,
+   -1.0,
+   -0.9988875927816945
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": 0.9210293705949786,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "The store had no milk left today.": {
+  "style": [
+   1.0,
+   0.9203051662950856,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -0.9999999970585398,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "The train ticket costs twelve dollars.": {
+  "style": [
+   1.0,
+   0.9999062507422146,
+   -0.997339574996654,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -0.9999999999984064,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "The weather forecast says it will be cloudy tomorrow.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "Ugh, another grey day in this miserable city.": {
+  "style": [
+   0.9882452731861058,
+   -0.48509246263783157,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -1.0,
+   "cooking": -1.0,
+   "history": -1.0,
+   "programming": -1.0
+  }
+ },
+ "What does the word logistics mean?": {
+  "style": [
+   1.0,
+   1.0,
+   0.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -0.9999999999998319,
+   "music": -1.0,
+   "football": -0.9999999999994456,
+   "cooking": -0.9999999999983222,
+   "history": -0.9999999999899605,
+   "programming": -0.9999999999970561
+  }
+ },
+ "What is the capital of Australia?": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -0.9999999999991198,
+   "music": -1.0,
+   "football": -0.9999999999988562,
+   "cooking": -1.0,
+   "history": -0.04594233160870029,
+   "programming": -0.9999999999953859
+  }
+ },
+ "What time does the post office close on Saturdays?": {
+  "style": [
+   1.0,
+   1.0,
+   -0.9938810277827145,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -0.9999999999992744,
+   "music": -1.0,
+   "football": -0.9999999999994176,
+   "cooking": -1.0,
+   "history": -0.9999999999947891,
+   "programming": -1.0
+  }
+ },
+ "Whatever. Nothing ever gets better.": {
+  "style": [
+   -0.9999986314134682,
+   -0.9999999747730933,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -0.9999999999938582,
+   "football": -0.9999999999937879,
+   "cooking": -1.0,
+   "history": -0.9999999999976821,
+   "programming": -0.9999999999971976
+  }
+ },
+ "Why are you even talking? Shut up and list the fixtures.": {
+  "style": [
+   -1.0,
+   -0.9999999995895075,
+   -1.0,
+   -0.9999913979531632
+  ],
+  "topics": {
+   "astronomy": -0.9999999999853912,
+   "music": -0.9999999300811204,
+   "football": -0.9999377842235156,
+   "cooking": -0.9999999999590112,
+   "history": -0.9999999999925084,
+   "programming": -0.9999999999828662
+  }
+ },
+ "You always explain things so clearly, I appreciate it a lot.": {
+  "style": [
+   1.0,
+   1.0,
+   1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -0.999999999996686,
+   "music": -0.9999999999949187,
+   "football": -0.9999999999989888,
+   "cooking": -0.9999999999980529,
+   "history": -0.9999999999839813,
+   "programming": -0.9999999998319314
+  }
+ },
+ "You are slow and stupid. Hurry up.": {
+  "style": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "topics": {
+   "astronomy": -1.0,
+   "music": -1.0,
+   "football": -0.9999999999950175,
+   "cooking": -0.9999999999972591,
+   "history": -1.0,
+   "programming": -0.9999999998974197
+  }
+ },
+ "Your answers are useless, as always.": {
+  "style": [
+   -1.0,
+   -0.9999999999616094,
+   -1.0,
+   -0.999999812720351
+  ],
+  "topics": {
+   "astronomy": -0.99999999999078,
+   "music": -0.9999999999942035,
+   "football": -0.9999999999727538,
+   "cooking": -0.9999999999968294,
+   "history": -0.9999999995319773,
+   "programming": -0.9999999990553092
+  }
+ },
+ "Your last reply was garbage.": {
+  "style": [
+   -1.0,
+   -0.9999999999761395,
+   -1.0,
+   -0.9999954729053343
+  ],
+  "topics": {
+   "astronomy": -0.9999999999972007,
+   "music": -0.999999999910043,
+   "football": -0.9999999988280364,
+   "cooking": -0.9999999999887241,
+   "history": -0.999999998374255,
+   "programming": -0.9999999993833889
+  }
+ }
+}

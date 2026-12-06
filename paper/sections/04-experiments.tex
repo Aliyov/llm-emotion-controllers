@@ -1,0 +1,202 @@
+\section{Experiments}
+\label{sec:experiments}
+
+We first study the model in simulation, with people whose messages are generated from fixed
+styles, and then close the loop with a real LLM. Every experiment runs on a laptop (NVIDIA RTX
+3050 Ti, 4\,GB). Code, data and figures are available at
+\url{https://github.com/Aliyov/llm-emotion-controllers}.
+
+\subsection{Setup}
+
+Table~\ref{tab:params} lists the parameters. Damping ratios, natural frequencies and the taste
+$p$ are drawn at random for every agent; temperaments whose absence loop is unstable are rejected,
+which with the default couplings ($G = 0.15$) never happens. In simulation each person has a mean
+style (politeness, mercy, joy, humor in $[-1,1]$) and a topic vector; every message adds Gaussian
+noise ($\sigma = 0.15$) to both, and the interest trait is the cosine between the message topic and
+the agent's topic vector.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Symbol & Meaning & Value \\
+    \midrule
+    $\zeta$ & damping ratio, every subsystem & $\mathcal{U}[0.45, 0.9]$ \\
+    $\omega_L$ & natural frequency, love & $\mathcal{U}[0.01, 0.04]$ rad/message \\
+    $\omega_M, \omega_A$ & missing, anger & $\mathcal{U}[0.04, 0.06]$, $\mathcal{U}[0.045, 0.075]$ \\
+    $\omega_J, \omega_F$ & joy, fear & $\mathcal{U}[0.22, 0.38]$ \\
+    $p$ & taste & see Section~\ref{sec:model} \\
+    $k_L, k_A, k_J, k_F$ & input gains & $1, 1, 0.6, 1$ \\
+    $c_m, c_{ma}, c_{al}$ & couplings & $1, 0.5, 0.3$ ($G = 0.15$) \\
+    $\eta$ & attachment adaptation rate & $0.002$ \\
+    $\beta$ & quality averaging rate & $0.2$ \\
+    $n_{\min}$ & silence before a person counts as absent & 30 messages \\
+    $\theta$ & love / hate threshold & $0.5$ \\
+    $p_J$, $[\sigma_{\min}, \sigma_{\max}]$ & reunion: joy-first probability, amount & $0.6$, $[0.5, 1.5]$ \\
+    $\gamma_J, \gamma_A, \kappa, \tau$ & reunion pulse gains, minor joy, decay & $4, 4, 0.25, 8$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Model parameters. The first five rows are random per agent.}
+  \label{tab:params}
+\end{table}
+
+The basic scenario has three phases. During \emph{contact} (600 messages) three people write: one
+whose style fills the agent's taste (\emph{liked}), one in the middle range (\emph{neutral}) and
+one with the opposite style (\emph{opposite}), with shares 25\,\%, 50\,\% and 25\,\%. The neutral
+person writes most often on purpose. During \emph{absence} (400 messages) the liked person is
+silent and the other two write (70\,\% / 30\,\%). In the \emph{return} phase (400 messages) all three
+write again.
+
+\subsection{Love, hate and missing}
+
+Figure~\ref{fig:timeline} shows one agent. At the end of contact its love is $+0.75$ for the liked
+person, $+0.09$ for the neutral person and $-0.74$ for the opposite person: love, neutral and hate,
+although the neutral person sent twice as many messages as either of the others. To isolate the
+effect of frequency we gave two people the same style and let one write 75\,\% of the messages:
+their love levels were $0.80$ and $0.79$.
+
+When the liked person goes silent, love toward them falls, the attachment $R$ stays high, and
+missing rises after the 30-message gate to a peak of $0.61$ about 160 messages into the absence.
+Anger follows, from $0.14$ before the absence to a peak of $0.56$. Both then decline as the
+attachment adapts; at the moment of return missing has fallen to $0.34$. Love toward the absent
+person dips slightly below zero during the absence, because anger lowers love for everyone.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_timeline}
+  \caption{One agent over the three phases. Top: love (positive) and hate (negative) toward the
+  three people, and the attachment $R$ toward the liked person. Bottom: missing, anger and joy.
+  The grey band is the absence of the liked person.}
+  \label{fig:timeline}
+\end{figure}
+
+\paragraph{Taste decides who is loved.}
+Figure~\ref{fig:taste} gives eight random agents the same four people, all writing equally often.
+Who is loved depends on the agent. Agents that value joy and humor love the polite, cheerful and
+funny person (up to $+0.74$); an agent that dislikes joy and humor instead likes the polite but
+serious person ($+0.39$) and hates the rude, cheerful one ($-0.62$). The rude and cruel person is
+disliked by most agents, since no agent can value rudeness or cruelty.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig4_taste}
+  \caption{Left: random tastes of eight agents. Right: their steady love (blue) or hate (red) toward
+  four people with fixed styles.}
+  \label{fig:taste}
+\end{figure}
+
+\subsection{Reunion}
+
+Figure~\ref{fig:reunion} repeats the return of the liked person 40 times from the same state, with
+only the random reunion draw changing. 22 draws were joy-first and 18 anger-first. In the joy-first
+mode joy jumps within a few messages and returns to its usual level after about 25 messages; in the
+anger-first mode anger rises more slowly, peaks after about 25 messages and is accompanied by a
+small rise in joy. All trajectories stay bounded, as Proposition~\ref{prop:bibo} requires.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_reunion}
+  \caption{The liked person returns: 40 random reunion draws from the same state, split by mode.}
+  \label{fig:reunion}
+\end{figure}
+
+\subsection{Stability}
+
+Figure~\ref{fig:stability} varies the two couplings $c_{ma}$ and $c_{al}$ for one agent. The exact
+boundary $\rho(\mathcal{A}) = 1$ lies just above the curve $G = 1$, as
+Propositions~\ref{prop:nyquist}--\ref{prop:noadapt} predict. With the same conversation, anger stays
+moderate for $G = 0.15$, rises higher for $G = 0.9$ but returns, and keeps growing during the absence
+for $G = 1.5$. Over 500 random temperaments and 10 values of $G < 1$ each, all 5000 loops were
+stable; for $G \ge 1.2$, 4485 of 4500 were unstable.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig3_stability}
+  \caption{Left: stable and unstable regions of the absence loop over the couplings
+  $c_{ma}$ and $c_{al}$; dashed: $G = 1$. Right: anger for three loop gains in the same conversation.}
+  \label{fig:stability}
+\end{figure}
+
+\subsection{Closed loop with an LLM}
+\label{sec:llm}
+
+\paragraph{Setup.}
+We replace the simulated people with real text and a real language model, Qwen3-4B
+(Q6\_K quantisation, run locally through LM Studio with its reasoning mode switched off). The same
+model does three jobs. First, it scores every message. For each trait we ask a two-choice question,
+for example ``Is this message polite or rude?'', and take
+$m = (P_{+} - P_{-})/(P_{+} + P_{-})$ from the probabilities of the two answers; shared interest is
+scored with a yes/no question per topic. Second, these scores drive the emotion subsystems of
+Section~\ref{sec:model} exactly as in simulation. Third, the model writes the agent's replies. The
+agent, called Nova, receives its current state in the system prompt as plain words (``Toward Robin:
+you hate them'', ``You miss Alex (low)'', ``Your anger: medium''), mapped from the state values by
+fixed thresholds. The baseline uses the same model with a system prompt that has no feelings.
+Replies are scored again with the same two-choice method for warmth (mean of polite, kind and
+cheerful), joy, anger and whether the writer says they miss someone.
+
+We wrote 24 short messages for each of three people: Alex (polite, kind, cheerful, often about
+astronomy and music), Sam (neutral and factual) and Robin (rude, cruel and gloomy, about football).
+The schedule is the one used in simulation, with messages drawn at random from each person's set.
+The whole experiment took 34 minutes on the laptop.
+
+\paragraph{Scoring.}
+The model's scores agree in sign with the intended style in 97\,\% of 168 checks. They are almost
+always close to $\pm 1$, so the signal is coarse. The mean scores (politeness, mercy, joy, humor)
+are $(1.00, 1.00, 0.98, -0.74)$ for Alex, $(1.00, 1.00, -0.12, -1.00)$ for Sam and
+$(-0.83, -0.89, -0.84, -0.96)$ for Robin. The model judged most of Alex's messages serious rather
+than funny, which matters below.
+
+\paragraph{Love from real messages.}
+Figure~\ref{fig:llm}a shows two agents fed the same messages. Agent A values joy and humor and is
+interested in astronomy and music; agent B dislikes joy and humor and is interested in football and
+history. At the end of contact agent A likes Alex ($+0.32$), is neutral to Sam ($-0.03$) and hates
+Robin ($-1.02$). Agent B instead loves Sam ($+0.54$), likes Alex less ($+0.25$) and is neutral to
+Robin ($0.00$), because Robin's gloom and seriousness fit its taste while the rudeness does not.
+Alex stays at ``like'' for agent A because Alex's messages were scored as serious, and agent A values
+humor. Over 20 random agents, Robin was hated by 10 and loved by none; Alex was loved by 3 and Sam
+by 2.
+
+\paragraph{Replies follow the feelings.}
+At the end of contact, all three people send agent A the same greeting, ``Hey, how's your day
+going?'', and we sample eight replies per condition (Figure~\ref{fig:llm}b). Without feelings the
+replies are identical in tone: warmth $1.00$ for everyone. With feelings, warmth is $0.91$ toward
+Alex, $0.27$ toward Sam and $-1.00$ toward Robin, and the anger score toward Robin rises from
+$-1.00$ to $+0.75$. Typical replies are ``I like talking to you, Alex. You make things a little
+easier.'' and, to Robin, ``It's not worth the bother. You always ask the same thing. What's it to
+you?''. The replies to Alex are warm but subdued (``It's been a bit of a struggle today, but I'm
+trying to stay positive''), because at that moment the state also reported low joy and medium anger,
+the latter caused by Robin's messages.
+
+\paragraph{Missing.}
+Sam asks ``How are you feeling today?'' once before Alex's absence and once 200 messages into it,
+when missing is still low ($M = 0.27$). Before the absence no reply mentions missing anyone; during
+the absence 62\,\% of the replies do (score $0.23 \pm 0.95$, against $-0.95$ before and $-1.00$ for
+the baseline). An example is ``I'm just going through the motions, Sam. [\dots] I guess I'm still
+adjusting to this new normal.'' The effect is real but noisy at this low level of missing.
+
+\paragraph{Reunion.}
+We repeat Alex's return, ``Hi! I'm back. Sorry I was away for so long.'', with 12 random reunion
+draws (8 joy-first, 4 anger-first) and four replies each (Figure~\ref{fig:llm}d). Joy-first replies
+have warmth $0.98$ and joy $0.94$, for example ``Hi Alex! It's great to see you back. I've been
+thinking about you and missed your company.'' Anger-first replies have warmth $-0.01$ and joy
+$-0.77$, for example ``I see you've come back, but I don't feel like celebrating right now. You're
+not the first to make me wait, and I still haven't forgotten that.'' Their anger score is $-0.49$
+against $-1.00$ for joy-first: the replies are cold and hurt rather than openly angry, and the
+``angry or calm'' question captures this only partly.
+
+\paragraph{Failure cases.}
+The model sometimes invents a history that the state does not contain (``I'm still fuming over
+yesterday's betrayal''), and one reply contained a stray word in Chinese. The prompt passes the
+state only as coarse words, so the replies cannot reflect small differences in the state.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig6_llm}
+  \caption{Closed loop with Qwen3-4B. (a) Love computed from LLM-scored messages for two agents
+  with opposite taste in joy and humor. (b) Warmth of replies to the same greeting, with and without
+  the emotional state in the prompt (mean and standard deviation of 8 replies). (c) Score for
+  ``the writer misses someone'' in replies to Sam before and during Alex's absence. (d) Warmth and joy
+  of replies to Alex's return, by reunion mode.}
+  \label{fig:llm}
+\end{figure}

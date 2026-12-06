@@ -1,0 +1,14 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We modelled the emotions of an LLM agent as small coupled controllers, each with a transient and a
+steady state, driven by the way people write to it. Love and hate toward a person form slowly from
+how well that person's messages fit the agent's random taste. Missing is the gap between attachment
+and current love after a person goes silent, and it feeds anger, which in turn lowers love. This
+loop has an exact stability boundary that can be read from its Nyquist curve. Adaptation of the
+attachment moves the boundary above one, and missing several people at once divides it by their
+number. The model gives designers a small set of numbers to check before an emotional agent is
+deployed.
+Connected to a small open LLM, the state changes what the agent says in the expected direction: warm
+to a liked person, hostile to a disliked one, lonely while someone is missing, and glad or hurt at a
+reunion depending on a random draw.
